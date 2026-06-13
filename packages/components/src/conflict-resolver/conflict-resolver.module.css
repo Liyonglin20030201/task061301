@@ -1,0 +1,84 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 1000;
+}
+
+.panel {
+  background: var(--platform-colors-bg-elevated, #fff);
+  border-radius: var(--platform-radius-lg, 8px);
+  padding: var(--platform-spacing-xl, 24px);
+  max-width: 600px;
+  width: 90%;
+  box-shadow: 0 8px 24px var(--platform-colors-shadow, rgba(0, 0, 0, 0.12));
+}
+
+.title {
+  font-size: var(--platform-typography-font-size-lg, 16px);
+  font-weight: var(--platform-typography-font-weight-bold, 600);
+  margin: 0 0 var(--platform-spacing-lg, 16px);
+  color: var(--platform-colors-text-primary, #1f1f1f);
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--platform-spacing-lg, 16px);
+}
+
+.column {
+  border: 1px solid var(--platform-colors-border, #d9d9d9);
+  border-radius: var(--platform-radius-md, 6px);
+  padding: var(--platform-spacing-md, 12px);
+  min-height: 120px;
+}
+
+.columnLabel {
+  font-size: var(--platform-typography-font-size-xs, 12px);
+  color: var(--platform-colors-text-secondary, #666);
+  margin-bottom: var(--platform-spacing-sm, 8px);
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--platform-spacing-md, 12px);
+  margin-top: var(--platform-spacing-xl, 24px);
+}
+
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  border-radius: var(--platform-radius-md, 6px);
+  font-size: var(--platform-typography-font-size-md, 14px);
+  font-weight: var(--platform-typography-font-weight-medium, 500);
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: all 0.2s;
+}
+
+.btnMine {
+  background: var(--platform-colors-primary, #1677ff);
+  color: #fff;
+}
+
+.btnMine:hover {
+  background: var(--platform-colors-primary-hover, #4096ff);
+}
+
+.btnTheirs {
+  background: var(--platform-colors-bg-primary, #fff);
+  color: var(--platform-colors-text-primary, #1f1f1f);
+  border-color: var(--platform-colors-border, #d9d9d9);
+}
+
+.btnTheirs:hover {
+  color: var(--platform-colors-primary, #1677ff);
+  border-color: var(--platform-colors-primary, #1677ff);
+}

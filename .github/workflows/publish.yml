@@ -34,6 +34,7 @@ jobs:
       - run: pnpm build
 
       - name: Create Release PR or Publish
+        id: changesets
         uses: changesets/action@v1
         with:
           publish: pnpm publish-packages
@@ -46,7 +47,32 @@ jobs:
 
       - name: Rollback on failure
         if: failure()
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          NPM_REGISTRY: ${{ secrets.NPM_REGISTRY || 'https://registry.npmjs.org' }}
         run: |
-          echo "Publish failed, initiating rollback..."
+          echo "Publish failed, removing broken versions from registry..."
+
+          # Collect packages that were bumped in this run
+          for pkg_json in packages/*/package.json; do
+            pkg_name=$(node -p "require('./$pkg_json').name")
+            pkg_version=$(node -p "require('./$pkg_json').version")
+
+            echo "Attempting to unpublish $pkg_name@$pkg_version"
+
+            # Try unpublish first (works within 72h on npm, always on Verdaccio)
+            npm unpublish "$pkg_name@$pkg_version" --registry "$NPM_REGISTRY" 2>/dev/null && \
+              echo "  ✓ Unpublished $pkg_name@$pkg_version" && continue
+
+            # If unpublish fails (72h window passed), deprecate instead
+            npm deprecate "$pkg_name@$pkg_version" \
+              "ROLLED BACK - do not use this version" \
+              --registry "$NPM_REGISTRY" 2>/dev/null && \
+              echo "  ✓ Deprecated $pkg_name@$pkg_version" && continue
+
+            echo "  ✗ Could not remove $pkg_name@$pkg_version from registry"
+          done
+
+          # Revert the version bump commit
           git revert HEAD --no-edit || true
           git push origin main || true
