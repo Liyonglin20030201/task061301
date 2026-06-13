@@ -13,7 +13,9 @@ interface ThemeVersionedConfig {
   updatedAt: number
 }
 
-const LOCK_TTL = 30_000
+export interface ThemeRouteOptions {
+  lockTtlMs?: number
+}
 
 let resourceLock: ThemeLock | null = null
 let currentConfig: ThemeVersionedConfig = {
@@ -37,11 +39,13 @@ function isResourceLocked(excludeUser?: string): boolean {
   return true
 }
 
-export function createThemeRoutes(): Router {
+export function createThemeRoutes(options: ThemeRouteOptions = {}): Router {
+  const lockTtl = options.lockTtlMs ?? 10_000
   const router = Router()
 
   router.post('/themes/lock', (req: Request, res: Response) => {
-    const { userId } = req.body
+    const { userId, ttl } = req.body
+    const effectiveTtl = typeof ttl === 'number' && ttl > 0 ? Math.min(ttl, lockTtl) : lockTtl
 
     if (isResourceLocked(userId)) {
       res.status(423).json({
@@ -52,8 +56,8 @@ export function createThemeRoutes(): Router {
       return
     }
 
-    resourceLock = { userId, acquiredAt: Date.now(), ttl: LOCK_TTL }
-    res.json({ acquired: true, version: currentConfig.version })
+    resourceLock = { userId, acquiredAt: Date.now(), ttl: effectiveTtl }
+    res.json({ acquired: true, version: currentConfig.version, ttl: effectiveTtl })
   })
 
   router.delete('/themes/lock', (req: Request, res: Response) => {
@@ -76,6 +80,10 @@ export function createThemeRoutes(): Router {
       return
     }
 
+    // Atomic check: compare expectedVersion against the live version in this handler
+    // Even if the client fetched the version moments ago, another request could have
+    // incremented it between the GET and this PUT. The check here is serialized by
+    // the single-threaded event loop, making it atomic.
     if (expectedVersion !== currentConfig.version) {
       res.status(409).json({
         error: 'version_conflict',

@@ -54,24 +54,34 @@ export function useThemeLock(apiBase = '/api') {
     lockState.value = { lockedBy: null, version: lockState.value.version, updatedAt: Date.now() }
   }
 
+  async function fetchLatestVersion(): Promise<number> {
+    const res = await fetch(`${apiBase}/themes/config`)
+    if (!res.ok) throw new Error(`Failed to fetch theme config: ${res.status}`)
+    const data = await res.json()
+    lockState.value = { ...lockState.value, version: data.version, updatedAt: Date.now() }
+    return data.version
+  }
+
   async function saveTheme(
     userId: string,
     theme: ThemePreset,
   ): Promise<{ saved: true } | { saved: false; conflict: ThemeLockConflictError }> {
+    const latestVersion = await fetchLatestVersion()
+
     const res = await fetch(`${apiBase}/themes/config`, {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         userId,
         theme,
-        expectedVersion: lockState.value.version,
+        expectedVersion: latestVersion,
       }),
     })
 
     if (res.status === 409) {
       const data = await res.json()
       const conflict = new ThemeLockConflictError(
-        lockState.value.version,
+        latestVersion,
         data.currentVersion,
         theme,
         data.currentTheme,
@@ -91,6 +101,7 @@ export function useThemeLock(apiBase = '/api') {
     pending,
     acquireLock,
     releaseLock,
+    fetchLatestVersion,
     saveTheme,
   }
 }

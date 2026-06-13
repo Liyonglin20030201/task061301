@@ -3,7 +3,9 @@ import { createThemeRoutes } from './routes/themes'
 
 const app = express()
 app.use(express.json())
-app.use('/api', createThemeRoutes())
+
+const lockTtlMs = Number(process.env.THEME_LOCK_TTL_MS) || 10_000
+app.use('/api', createThemeRoutes({ lockTtlMs }))
 
 const PORT = process.env.PORT || 3000
 app.listen(PORT, () => {
