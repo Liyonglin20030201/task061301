@@ -1,0 +1,12 @@
+{
+  "name": "@platform/generators",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "plop": "plop"
+  },
+  "dependencies": {
+    "plop": "^4.0.0"
+  }
+}

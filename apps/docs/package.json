@@ -1,0 +1,16 @@
+{
+  "name": "@platform/docs",
+  "version": "0.0.1",
+  "private": true,
+  "scripts": {
+    "dev": "vitepress dev",
+    "build": "vitepress build",
+    "preview": "vitepress preview"
+  },
+  "devDependencies": {
+    "@platform/components": "workspace:*",
+    "@platform/themes": "workspace:*",
+    "vitepress": "^1.3.0",
+    "vue": "^3.4.0"
+  }
+}

@@ -1,0 +1,114 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--platform-spacing-sm);
+  border: 1px solid transparent;
+  cursor: pointer;
+  font-family: var(--platform-typography-font-family);
+  font-weight: var(--platform-typography-font-weight-medium);
+  line-height: var(--platform-typography-line-height);
+  transition: all 0.2s ease;
+  border-radius: var(--platform-radius-md);
+  outline: none;
+  white-space: nowrap;
+  user-select: none;
+}
+
+/* Sizes */
+.small {
+  height: 28px;
+  padding: 0 var(--platform-spacing-sm);
+  font-size: var(--platform-typography-font-size-xs);
+}
+
+.medium {
+  height: 36px;
+  padding: 0 var(--platform-spacing-lg);
+  font-size: var(--platform-typography-font-size-md);
+}
+
+.large {
+  height: 44px;
+  padding: 0 var(--platform-spacing-xl);
+  font-size: var(--platform-typography-font-size-lg);
+}
+
+/* Variants */
+.primary {
+  background-color: var(--platform-colors-primary);
+  color: #ffffff;
+  border-color: var(--platform-colors-primary);
+}
+
+.primary:hover:not(.disabled) {
+  background-color: var(--platform-colors-primary-hover);
+  border-color: var(--platform-colors-primary-hover);
+}
+
+.primary:active:not(.disabled) {
+  background-color: var(--platform-colors-primary-active);
+  border-color: var(--platform-colors-primary-active);
+}
+
+.secondary {
+  background-color: var(--platform-colors-bg-primary);
+  color: var(--platform-colors-text-primary);
+  border-color: var(--platform-colors-border);
+}
+
+.secondary:hover:not(.disabled) {
+  color: var(--platform-colors-primary-hover);
+  border-color: var(--platform-colors-primary-hover);
+}
+
+.outline {
+  background-color: transparent;
+  color: var(--platform-colors-primary);
+  border-color: var(--platform-colors-primary);
+}
+
+.outline:hover:not(.disabled) {
+  background-color: var(--platform-colors-primary);
+  color: #ffffff;
+}
+
+.ghost {
+  background-color: transparent;
+  color: var(--platform-colors-text-primary);
+  border-color: transparent;
+}
+
+.ghost:hover:not(.disabled) {
+  background-color: var(--platform-colors-bg-secondary);
+}
+
+.danger {
+  background-color: var(--platform-colors-danger);
+  color: #ffffff;
+  border-color: var(--platform-colors-danger);
+}
+
+.danger:hover:not(.disabled) {
+  opacity: 0.85;
+}
+
+/* States */
+.disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.loading {
+  cursor: wait;
+  opacity: 0.75;
+}
+
+.block {
+  width: 100%;
+}
+
+/* Focus visible */
+.button:focus-visible {
+  box-shadow: 0 0 0 2px var(--platform-colors-primary-hover);
+}

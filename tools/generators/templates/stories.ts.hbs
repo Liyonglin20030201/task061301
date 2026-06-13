@@ -1,0 +1,26 @@
+import type { Meta, StoryObj } from '@storybook/vue3'
+import {{pascalCase name}} from './{{pascalCase name}}.vue'
+
+const meta: Meta<typeof {{pascalCase name}}> = {
+  title: 'Components/{{pascalCase name}}',
+  component: {{pascalCase name}},
+  tags: ['autodocs'],
+  argTypes: {
+    size: {
+      control: 'select',
+      options: ['small', 'medium', 'large'],
+    },
+    disabled: { control: 'boolean' },
+  },
+}
+
+export default meta
+type Story = StoryObj<typeof {{pascalCase name}}>
+
+export const Default: Story = {
+  render: (args) => ({
+    components: { {{pascalCase name}} },
+    setup: () => ({ args }),
+    template: '<{{pascalCase name}} v-bind="args">{{pascalCase name}} Content</{{pascalCase name}}>',
+  }),
+}

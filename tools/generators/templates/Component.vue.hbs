@@ -1,0 +1,30 @@
+<script setup lang="ts">
+import { computed } from 'vue'
+import type { Size } from '@platform/shared'
+import { classNames } from '@platform/shared'
+import styles from './{{kebabCase name}}.module.css'
+
+export interface {{pascalCase name}}Props {
+  size?: Size
+  disabled?: boolean
+}
+
+const props = withDefaults(defineProps<{{pascalCase name}}Props>(), {
+  size: 'medium',
+  disabled: false,
+})
+
+const classes = computed(() =>
+  classNames(
+    styles.root,
+    styles[props.size],
+    { [styles.disabled]: props.disabled },
+  ),
+)
+</script>
+
+<template>
+  <div :class="classes">
+    <slot />
+  </div>
+</template>
